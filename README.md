@@ -4,6 +4,8 @@ Replays a month of orders at an invented online store, with and without an autom
 
 **Demo data: invented company.** Results are estimates. Invented data shows that the engine works, not that it can predict a real company. Scores, misses and limits are in [docs/REPORT.md](docs/REPORT.md).
 
+This is personal practice in using AI and building apps. It is non-commercial and not for sale, and it may be used in a YouTube video.
+
 ## Problem
 
 Owners pay for automations without knowing whether they fix the real bottleneck.
