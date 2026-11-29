@@ -1,0 +1,60 @@
+{
+  "freezeHash": "b9d9381f456f982282f9219f145b049152b7837e11eeeeac91c05da2ac56665a",
+  "runs": 1000,
+  "seed": 20261129,
+  "scoredOrders": 883,
+  "prediction": {
+    "lateRate": {
+      "p5": 0.18793884484711212,
+      "median": 0.22423556058890148,
+      "p95": 0.26613816534541335
+    },
+    "medianCycleMin": {
+      "p5": 3145.794166667387,
+      "median": 3305.0166666656733,
+      "p95": 3968.905000000633
+    }
+  },
+  "actual": {
+    "lateRate": 0.1970554926387316,
+    "medianCycleMin": 3186.216666664928
+  },
+  "marks": [
+    {
+      "id": "late-error",
+      "value": 0.02718006795016989,
+      "limit": 0.05,
+      "pass": true
+    },
+    {
+      "id": "cycle-error",
+      "value": 0.03728559995422258,
+      "limit": 0.1,
+      "pass": true
+    },
+    {
+      "id": "late-range",
+      "value": 0,
+      "limit": 0,
+      "pass": true
+    },
+    {
+      "id": "cycle-range",
+      "value": 0,
+      "limit": 0,
+      "pass": true
+    },
+    {
+      "id": "late-width",
+      "value": 0.07819932049830122,
+      "limit": 0.15,
+      "pass": true
+    },
+    {
+      "id": "cycle-width",
+      "value": 0.24904892058037845,
+      "limit": 0.3,
+      "pass": true
+    }
+  ]
+}
