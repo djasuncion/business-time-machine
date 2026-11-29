@@ -19,3 +19,4 @@ One line each, newest last: `YYYY-MM-DD: decision. Why.`
 - 2026-11-29: the reviewer disclosed that its first scratch clone had `eval/holdout/` checked out by mistake. It says it never opened, listed or read the files, and it deleted the clone.
 - 2026-11-29: `package-lock.json` is not part of the freeze hash, and there is no `tests/fixtures/` folder; small hand-checked cases live inside the tests.
 - 2026-11-29: the engine, model and UI go in one pull request from `feat/ui`, not one per task. Review fixes span both, and squash-merging stacked branches would hide what was reviewed.
+- 2026-11-29: the data went into the same pull request as the model and page (#2), replacing the plan for a separate data pull request.

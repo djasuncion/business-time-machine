@@ -62,7 +62,7 @@ Needs Node 24 or newer.
 
 Follow [AGENTS.md](AGENTS.md). Scope and limits are in [docs/BRIEF.md](docs/BRIEF.md) and [docs/SPEC.md](docs/SPEC.md).
 
-- Primary goal: turning on one automation changes almost nothing, and turning on the right one cuts the late orders. This is measured, never tuned for.
+- Primary goal: turning on one automation changes almost nothing, and turning on the right one cuts the late orders. The invented data was designed to contain this contrast; the app and model are never tuned for it.
 - `src/engine/` and `src/model/` have no UI code, randomness, clock or file access.
 - After the freeze, nothing listed in `eval/freeze.json` changes.
 - Do not read `eval/holdout/` while working on the model.
