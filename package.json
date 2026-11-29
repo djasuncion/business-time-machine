@@ -15,7 +15,13 @@
     "build": "next build",
     "verify": "npm run lint && npm run typecheck && npm test && npm run build",
     "score": "node scripts/score.ts",
-    "e2e": "playwright test"
+    "e2e": "node e2e/build-fixtures.mjs && playwright test",
+    "fit": "node scripts/fit.ts",
+    "freeze": "node scripts/freeze.ts",
+    "site-data": "node scripts/site-data.ts",
+    "predev": "node scripts/site-data.ts",
+    "pretypecheck": "node scripts/site-data.ts",
+    "prebuild": "node scripts/site-data.ts"
   },
   "dependencies": {
     "next": "16.4.6",

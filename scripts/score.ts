@@ -1,7 +1,8 @@
-import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { runScore, writeJson } from "./project.ts";
 
-if (existsSync(new URL("../eval/freeze.json", import.meta.url))) {
-  throw new Error("eval/freeze.json exists but holdout scoring is not built yet");
-}
-console.log("Development backtest: not built yet");
-console.log("HOLDOUT NOT SCORED");
+const root = fileURLToPath(new URL("..", import.meta.url));
+const { ok, lines, score } = runScore(root);
+console.log(lines.join("\n"));
+if (score) writeJson(root, "eval/score.json", score);
+if (!ok) process.exitCode = 1;

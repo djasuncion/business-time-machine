@@ -1,2 +1,72 @@
 @import "tailwindcss" source(none);
 @source "..";
+
+@theme inline {
+  --font-head: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-body: var(--font-plex), system-ui, sans-serif;
+  --color-paper: #f3ecdd;
+  --color-docket: #fbf7ed;
+  --color-ink: #1d1a16;
+  --color-faded: #5f574a;
+  --color-rule: #b9ad96;
+  --color-late: #b3200e;
+}
+
+html {
+  color-scheme: light;
+  background: var(--color-paper);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgb(29 26 22 / 0.035) 31px 32px);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  line-height: 1.05;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.docket {
+  background: var(--color-docket);
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 3px 3px 0 rgb(29 26 22 / 0.12);
+}
+
+.perforated {
+  border-top: 2px dashed var(--color-rule);
+}
+
+.ticket {
+  width: 9px;
+  height: 13px;
+  background: var(--color-docket);
+  border: 1px solid var(--color-ink);
+}
+
+.ticket-late {
+  background: var(--color-late);
+  border-color: var(--color-late);
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

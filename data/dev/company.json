@@ -1,0 +1,41 @@
+{
+  "name": "Thimblewick & Quill",
+  "demoData": true,
+  "note": "Demo data: invented company",
+  "timeZone": "UTC-07:00",
+  "observesDaylightSaving": false,
+  "staffing": {
+    "payment": 2,
+    "stock": 1,
+    "proof": 2,
+    "pack": 2
+  },
+  "staffShared": false,
+  "workingHours": {
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "start": "09:00",
+    "end": "17:00"
+  },
+  "carrier": {
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "cutoff": "16:30"
+  },
+  "calendar": {
+    "week1Start": "2026-03-02T00:00:00-07:00",
+    "cutoffAt": "2026-03-16T00:00:00-07:00",
+    "week4End": "2026-03-30T00:00:00-07:00",
+    "holidays": []
+  }
+}
