@@ -64,15 +64,32 @@ ALL MARKS PASS
 | 1 | `verify` passes with coverage and test levels | Pass on `release/v1` (`a66a0ec` and its CI run) and in CI on `main` for #2. 169 tests; engine and model line coverage 100%. The run on `main` after the release merge cannot be recorded in the same release |
 | 2 | All six marks after the freeze | Pass, output above |
 | 3 | Saved process map from a real run, checks pass | Pass. One `claude -p` run with `claude-opus-5-5`, no tools. 44 event names mapped, no check failures. Prompt, model and date are in `data/replay/` |
-| 4 | No what-if before confirm and an open gate | Pass. Browser tests (last full run on `38e1e78`) count worker messages: none on a locked site. Unit tests cover each way the gate stays shut |
+| 4 | No what-if before confirm and an open gate | Pass. Browser tests count worker messages: none on a locked site. Unit tests cover each way the gate stays shut |
 | 5 | One automation cuts at least 30%, another under 5% | Pass: 79.9% and 0.8% |
-| 6 | Every listed assumption edits and resets | Pass on `38e1e78`. The browser test edits each field, checks reset one field and all fields, and checks that results change and return. It does not check that every single field changes the results |
-| 7 | 1,000 runs in 3 s or less in Chrome, page responsive | Pass. Real build, click to result: 1.35 to 1.39 s (`node e2e/real-check.mjs`, 16:53). Responsiveness comes from the timing test on the made-up build at `38e1e78`: longest main-thread gap 12 ms |
-| 8 | Works offline after load, no outside requests | Pass on the real build, and in browser tests on `38e1e78` |
-| 9 | Keyboard, 390 px, axe, reduced motion | Pass: no serious or critical axe issues and no sideways scroll at 390 and 1440 px. Keyboard and reduced motion were tested only on the made-up build at `38e1e78`. No screen reader was used |
+| 6 | Every listed assumption edits and resets | Pass. The browser test edits each field, checks reset one field and all fields, and checks that results change and return. It does not check that every single field changes the results |
+| 7 | 1,000 runs in 3 s or less in Chrome, page responsive | Pass. Real build, click to result: 1.35 to 1.39 s (`node e2e/real-check.mjs`, 16:53). Responsiveness comes from the timing test on the made-up build: longest main-thread gap 24 ms |
+| 8 | Works offline after load, no outside requests | Pass on the real build and in browser tests |
+| 9 | Keyboard, 390 px, axe, reduced motion | Pass: no serious or critical axe issues and no sideways scroll at 390 and 1440 px. Keyboard and reduced motion were tested only on the made-up build. No screen reader was used |
 | 11 | README and changelog match | The README came in with #2 and gets one wording fix here. The changelog is updated here |
 
-Browser tests (`npm run e2e`) use two builds with made-up weeks 3 and 4, so they do not depend on the real score. **Their last full run, 11 of 11, was on commit `38e1e78`.** After it, `2d2a4ab` added one line to the page (clear an old error after a successful run) and a rounding margin to the scorer. A rerun on the release branch did not start; see Blocked or skipped. The real-build check ran on the release branch and passed.
+Browser tests (`npm run e2e`) use two builds with made-up weeks 3 and 4, so they do not depend on the real score. Last full run: 2026-11-29 17:41 (UTC+8), on `main` at `59b6ef6`, exit code 0: **11 passed, 0 failed.**
+
+```
+Running 11 tests using 1 worker
+  ✓   1 nothing about what-ifs exists until the map is confirmed, then the whole flow works
+  ✓   2 every assumption can be edited and reset, and only process edits are marked unchecked
+  ✓   3 a changed map has to be confirmed again and is marked unchecked
+  ✓   4 a missed mark keeps everything locked, whatever the viewer edits
+  ✓   5 the watcher sees no worker traffic on a locked site
+  ✓   6 works with the network disconnected after the page has loaded
+one scenario, 1,000 runs: 965 ms; longest main-thread gap 24 ms
+  ✓   7 1,000 runs of one scenario take 3 seconds or less and the page stays responsive
+  ✓   8 keyboard alone can confirm, pick an automation and play
+  ✓   9 no axe serious or critical issues and no sideways scroll at 390px
+  ✓  10 no axe serious or critical issues and no sideways scroll at 1440px
+  ✓  11 reduced motion steps the replay a day at a time
+  11 passed (1.0m)
+```
 
 ## Misses and false alarms
 
@@ -98,7 +115,7 @@ No pass mark was missed. Weak points:
 
 ## Blocked or skipped
 
-- **Final browser test rerun.** After the real-build check, the background task running `npm run preview` was stopped, but port 4102 stayed in use, so Playwright would not start. The likely cause is the server process outliving its task. A command to look up that process was denied by the permission check, so it was neither inspected further nor ended, and the tests were not moved to an unassigned port. To finish: end the process holding port 4102, then run `npm run e2e`.
+- **The final browser test rerun was delayed.** A preview server the builder had started stayed on port 4102 after its task was stopped, so Playwright would not start (once before the release, once at 17:34). A command to look up that process was denied by the permission check, so the builder did not end it or move the tests to another port. The port was later freed outside this session, and the run above then passed.
 - **shadcn/ui was not used.** Its installer failed under this PC's npm script policy. The page uses native controls with its own styles.
 - TypeScript 6.0 and ESLint 9 are used because Next.js 16's lint tooling does not yet support the newer majors.
 - Tests were not always written before the code they cover, which the spec asks for.
