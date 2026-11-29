@@ -2,7 +2,7 @@
 
 Replays a month of orders with and without automation, side by side.
 
-**Status:** planning, nothing built yet.
+**Status:** V1 in progress.
 
 ## Problem
 Owners pay for automations without knowing whether they fix the real bottleneck.
@@ -14,7 +14,10 @@ Simulate the process in plain code, prove it matches the past, then show the est
 
 | Part | Choice |
 |---|---|
-| All | Not chosen yet, decided in `docs/SPEC.md` |
+| App | Next.js 16 static export, React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Simulation | Plain TypeScript in a Web Worker |
+| Tests | Vitest, fast-check, Playwright |
 
 ## Versioning policy
 [Semantic Versioning](https://semver.org/), with changes in [CHANGELOG.md](CHANGELOG.md).
