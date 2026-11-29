@@ -1,0 +1,29 @@
+{
+  "hash": "b9d9381f456f982282f9219f145b049152b7837e11eeeeac91c05da2ac56665a",
+  "runs": 1000,
+  "seed": 20261129,
+  "files": {
+    "data/dev/company.json": "f270fe409c6fb49032b7c353e24ccc7195e7e79f9af1dd887537b8da468b195a",
+    "data/dev/events.csv": "fbf233a6e94bf09ac986022073630fa54b41c9ece5c378040ac2c3ccf04526e7",
+    "data/dev/orders.csv": "e05b2752419dea4f060dae499e5c84f05cd1b906a81b918aba6d175d4228ac5d",
+    "data/model/fitted.json": "40b3655e2905cf9e6ce7a81f8f1c694cd49ca81af020bd00f6345e9e95c62572",
+    "data/replay/process-map-draft.json": "f90bfdd2562d7c64a45f4b332a858230ae87e66f13cfc3bed76911d7fa307473",
+    "scripts/project.ts": "ef3a3d5ed8e79a5bcbf3902c34a42c2027fac1ef5be9b7370b7788e3649e3439",
+    "scripts/score.ts": "d83800c519a1275a8a9dd9d4904a6df4b7285c63ae4c3aacd1865ef0887c0406",
+    "src/engine/automation.ts": "7e961b1658fef94c61ead3843742703ef1aa1c904c8746cd9b85a4d810b28873",
+    "src/engine/calendar.ts": "4579a29c5901edbadc93e09ade98a72832fd5fb2b7401fa615aa67e94f06251e",
+    "src/engine/random.ts": "e847ec0a476439f0de5135fed9f7d61107c1e65a8f7e51750c8a2575025c0694",
+    "src/engine/simulate.ts": "d13afe573bdcc863d3834f93b6658c78a0994e9de5055d9150ca0fe9e9da57bb",
+    "src/model/backtest.ts": "ea69f726a96d45a8676310f24a28470a623e827de136873cc9ec5ee915cf3350",
+    "src/model/clean.ts": "1f0be016c2827aa4a64655cf6eb901cff688a03c09de0d5455cbc684b00f1816",
+    "src/model/fit.ts": "052204ecf16ebc55bf93aefcc73df6e583db8123dcab95ee4515bb64c036bb5a",
+    "src/model/gate.ts": "ab0adadb16344a091baa6d3b12e3e65ee44839b28015c7b406f34fb9dd16d241",
+    "src/model/holdout.ts": "434f0ac0f67a2027b94a695c4e7dd61000062fe25eba5ad5b47cfcc56fec387d",
+    "src/model/metrics.ts": "03eaceabcf297745ba8c8a0502aafa16c05ccd01048d4ead71f23fa1471ccee0",
+    "src/model/predict.ts": "c7ec8c155acac59f02a9dba317a477ff7f6232e6694b5402c156435083cfffec",
+    "src/model/process-map.ts": "2c178684b8091ac145e785b65efb65463f38e050eaccd4a32fb7543fc07c2896",
+    "src/model/store.ts": "7340616b6c664bb536d36dffeb6eace366c3e9d35c56b8d12a019e50d0cd4b5e",
+    "src/model/timeline.ts": "437c5800b65ef6893301cc3b432286ffddf0eac97bcbc884d0380c17b6f49e26",
+    "src/model/whatif.ts": "682c31779c687fc18ac88e9c973384fce6fb979aa14e4f1b58192e44bd223d5c"
+  }
+}
